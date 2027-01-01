@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071b18"><title>GUNER PISTI LIVE — Model 2027</title>
+<style>
+:root{--bg:#071b18;--felt:#0d4a39;--felt2:#0a392d;--gold:#d9b56c;--cream:#f4eddf;--muted:#a9b9ad;--red:#bd4545}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 35%,#123d30 0,#071b18 65%);color:var(--cream);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #ffffff16;background:#04130f99}
+.brand{font-weight:900;letter-spacing:2px;color:var(--gold)}.brand small{display:block;font-size:9px;letter-spacing:4px;color:#a8b7a8}
+.pill{border:1px solid #d9b56c55;border-radius:30px;padding:7px 12px;color:var(--gold);font-size:12px}
+main{max-width:850px;margin:auto;padding:14px 12px 24px}.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.topline h1{font-size:16px;letter-spacing:1px;margin:0}.muted{color:var(--muted);font-size:12px}
+.table{position:relative;min-height:540px;border:8px solid #241b12;border-radius:34px;background:radial-gradient(ellipse,#17634a 0,#0d4a39 55%,#083426 100%);box-shadow:inset 0 0 0 2px #c6a05a55,inset 0 0 50px #00170f,0 18px 50px #0008;overflow:hidden;padding:14px}
+.seat{position:absolute;display:flex;align-items:center;gap:7px;font-size:12px}.seat .avatar{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#19372d;border:1px solid var(--gold);color:var(--gold);font-weight:800}.seat .score{color:var(--gold);font-variant-numeric:tabular-nums}.north{top:13px;left:50%;transform:translateX(-50%);flex-direction:column}.west{left:12px;top:50%;transform:translateY(-50%);flex-direction:column}.east{right:12px;top:50%;transform:translateY(-50%);flex-direction:column}.south{bottom:10px;left:50%;transform:translateX(-50%);flex-direction:column}
+.center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(62%,440px);display:flex;flex-direction:column;align-items:center;gap:10px}
+.pot{font-size:12px;color:#f0d59b;background:#071f18aa;padding:5px 13px;border-radius:20px;border:1px solid #d9b56c55}
+.stack{height:120px;display:flex;align-items:center;justify-content:center;gap:5px;position:relative}.playing{width:68px;height:96px;border-radius:9px;background:#fffaf0;color:#17231e;display:flex;flex-direction:column;justify-content:space-between;padding:7px;font-weight:800;box-shadow:0 5px 12px #0018;font-size:18px}.playing.red{color:#c43d3d}.playing .suit{font-size:28px;align-self:center}.playing.back{background:repeating-linear-gradient(45deg,#174d3c,#174d3c 5px,#d6b36c 6px,#174d3c 8px);border:3px solid #f0dfb8}
+.status{font-size:12px;color:#d5e3d8;text-align:center;min-height:18px}.handarea{margin-top:14px;text-align:center}.hand{display:flex;justify-content:center;gap:clamp(3px,1.4vw,10px);min-height:112px}.card{width:clamp(53px,12vw,76px);height:clamp(80px,18vw,108px);border:0;border-radius:9px;background:#fffaf0;color:#17231e;box-shadow:0 5px 12px #0006;display:flex;flex-direction:column;justify-content:space-between;padding:7px;font-size:clamp(15px,4vw,20px);font-weight:850;cursor:pointer;transition:transform .12s,border .12s}.card.red{color:#c43d3d}.card:active{transform:translateY(-8px)}.card .big{font-size:clamp(23px,6vw,34px);align-self:center}.card:disabled{opacity:.45;cursor:default}
+.controls{display:flex;justify-content:center;gap:9px;margin-top:14px;flex-wrap:wrap}.btn{border:1px solid #d9b56c88;background:linear-gradient(#d9b56c,#ad8141);color:#18251d;border-radius:24px;padding:10px 18px;font-weight:800;cursor:pointer}.btn.secondary{background:#102c23;color:var(--cream);border-color:#ffffff30}.btn:disabled{opacity:.45}
+.note{text-align:center;margin-top:10px;color:#9fb5a6;font-size:11px}
+@media(max-width:520px){header{height:54px}.table{min-height:500px;border-width:6px;border-radius:25px;padding:8px}.center{width:64%}.playing{width:54px;height:78px}.stack{height:100px}.west{left:5px}.east{right:5px}.seat .avatar{width:27px;height:27px}.topline h1{font-size:14px}}
+</style></head>
+<body>
+<header><div class="brand">GUNER <small>PISTI LIVE</small></div><div class="pill">MODEL 2027 · DEMO</div></header>
+<main><div class="topline"><h1>KLASİK PİŞTİ · 4 OYUNCU</h1><div class="muted" id="round">EL 1</div></div>
+<section class="table">
+ <div class="seat north"><div class="avatar">B</div><b>BOT 2</b><span class="score" id="score1">0 puan</span></div>
+ <div class="seat west"><div class="avatar">C</div><b>BOT 3</b><span class="score" id="score2">0 puan</span></div>
+ <div class="seat east"><div class="avatar">D</div><b>BOT 4</b><span class="score" id="score3">0 puan</span></div>
+ <div class="seat south"><div class="avatar">G</div><b>SEN</b><span class="score" id="score0">0 puan</span></div>
+ <div class="center"><div class="pot" id="pot">ÇANAK · 0</div><div class="stack" id="stack"></div><div class="status" id="status">Oyuna başlamak için “Yeni Oyun” seç.</div></div>
+</section>
+<div class="handarea"><div class="muted" style="margin-bottom:8px">KARTLARIN · Oynamak için karta dokun</div><div class="hand" id="hand"></div></div>
+<div class="controls"><button class="btn" id="new">Yeni Oyun</button><button class="btn secondary" id="hint">Nasıl oynanır?</button></div>
+<div class="note">Bu sürüm yerel oynanabilir prototiptir. Google hesabı ve gerçek oyuncularla online masa sonraki geliştirme aşamasıdır.</div>
+</main>
+<script>
+const suits=['♠','♥','♦','♣'],ranks=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+let deck=[],hands=[[],[],[],[]],pile=[],scores=[0,0,0,0],captured=[[],[],[],[]],turn=0,lastTaker=-1,started=false,round=1,tableWasEmpty=false;
+const $=id=>document.getElementById(id);
+function makeDeck(){let d=[];for(const s of suits)for(let i=0;i<13;i++)d.push({s,r:ranks[i],v:i===0?1:i+1});return d.sort(()=>Math.random()-.5)}
+function cardHTML(c,cls='playing'){return '<div class="'+cls+(c.s==='♥'||c.s==='♦'?' red':'')+'"><span>'+c.r+'</span><span class="suit">'+c.s+'</span></div>'}
+function render(){ $('stack').innerHTML=pile.length?pile.slice(-5).map(c=>cardHTML(c)).join(''):'<div class="muted">Masa boş</div>'; $('pot').textContent='ÇANAK · '+(scores.reduce((a,b)=>a+b,0)); for(let i=0;i<4;i++)$('score'+i).textContent=scores[i]+' puan';$('hand').innerHTML=hands[0].map((c,i)=>'<button class="card '+((c.s==='♥'||c.s==='♦')?'red':'')+'" data-i="'+i+'" '+(!started||turn!==0?'disabled':'')+'><span>'+c.r+'</span><span class="big">'+c.s+'</span></button>').join('');$('round').textContent='EL '+round}
+function deal(){for(let p=0;p<4;p++)hands[p]=deck.splice(0,4)}
+function start(){deck=makeDeck();hands=[[],[],[],[]];pile=[];scores=[0,0,0,0];captured=[[],[],[],[]];turn=0;lastTaker=-1;started=true;round=1;deal();pile.push(deck.pop());$('status').textContent='Sen başlıyorsun. Aynı değerde kart atarak veya vale ile al.';render()}
+function value(c){return c.r==='J'?11:c.r==='A'?1:c.r==='10'?10:Number(c.r)}
+function points(cards,pişti){let n=0;for(const c of cards){if(c.r==='J')n+=1;if(c.r==='A')n+=1;if(c.r==='2'&&c.s==='♣')n+=2;if(c.r==='10'&&c.s==='♦')n+=3}if(pişti)n+=10;return n}
+function play(p,i){if(!started||turn!==p||!hands[p][i])return;const c=hands[p].splice(i,1)[0];const wasOne=pile.length===1;const match=pile.length&&value(pile[pile.length-1])===value(c);pile.push(c);let got=false,pişti=false;if(c.r==='J'&&pile.length>1){got=true}else if(match){got=true;pişti=wasOne&&c.r!=='J'}if(got){const won=pile.slice();captured[p].push(...won);scores[p]+=points(won,pişti);pile=[];lastTaker=p;$('status').textContent=pişti?'PİŞTİ! +10 puan':(c.r==='J'?'Vale ile aldın.':'Kartları aldın.')}else $('status').textContent=['Sen','Bot 2','Bot 3','Bot 4'][p]+' oynadı.';turn=(turn+1)%4;if(hands.every(h=>h.length===0)){if(deck.length>=16)deal();else{if(lastTaker>=0)captured[lastTaker].push(...pile);pile=[];let mx=Math.max(...captured.map(a=>a.length));captured.forEach((a,k)=>{if(a.length===mx)scores[k]+=3});started=false;$('status').textContent='El bitti! En çok kart toplayan oyuncu +3 puan aldı. Yeni oyun için bas.'}}render();if(started&&turn!==0)setTimeout(bot,650)}
+function bot(){if(!started||turn===0)return;let h=hands[turn],idx=h.findIndex(c=>c.r==='J'||(pile.length&&value(c)===value(pile[pile.length-1])));if(idx<0)idx=Math.floor(Math.random()*h.length);play(turn,idx)}
+$('hand').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)play(0,Number(b.dataset.i))});$('new').onclick=start;$('hint').onclick=()=>alert('Pişti: Sırayla birer kart atılır. Yerdeki son kartla aynı değerde kart atarsan yerdeki kartları alırsın. Vale (J) her zaman yerdeki kartları alır. Tek kartın üstüne aynı değerde kart atmak Pişti sayılır ve 10 puan kazandırır. Bu prototipte botlar sırayla oynar.');render();
+</script></body></html>
